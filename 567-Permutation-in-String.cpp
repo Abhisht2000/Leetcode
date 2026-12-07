@@ -5,13 +5,28 @@ public:
         if(k>s2.length()){
             return false;
         }
-        sort(s1.begin(),s1.end());
-        for(int i=0;i<=s2.length()-k;i++){
-            string temp=s2.substr(i,k);
-            sort(temp.begin(),temp.end());
-            if(s1==temp){
-                return true;
+        int freq[26]={0};
+        for(int i=0;i<k;i++){
+            freq[s1[i]-'a']++;
+            freq[s2[i]-'a']--;
+        }
+        bool match=true;
+        for(int i=0;i<26;i++){
+            if(freq[i]!=0){
+                match=false;
             }
+        }
+        if(match) return true;
+        for(int i=k;i<s2.length();i++){
+            freq[s2[i-k]-'a']++;
+            freq[s2[i]-'a']--;
+            match=true;
+            for(int j=0;j<26;j++){
+                if(freq[j]!=0){
+                    match=false;
+                }
+            }
+            if(match) return true;
         }
         return false;
     }
